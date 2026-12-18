@@ -7,10 +7,8 @@ namespace Pixelant\PxaProductManager\Formatter;
 use Pixelant\PxaProductManager\Domain\Model\Product;
 use Pixelant\PxaProductManager\Event\Product\FormatPriceEvent;
 use Psr\EventDispatcher\EventDispatcherInterface;
-use TYPO3\CMS\Core\EventDispatcher\EventDispatcher;
-use TYPO3\CMS\Core\Http\ServerRequest;
+use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Configuration\ConfigurationManagerInterface;
 
 class PriceFormatter
@@ -33,46 +31,11 @@ class PriceFormatter
     /**
      * @var ConfigurationManagerInterface
      */
-    protected ConfigurationManagerInterface $configurationManager;
+    public function __construct(
+        protected readonly ConfigurationManagerInterface $configurationManager,
+        protected readonly EventDispatcherInterface $eventDispatcher,
+    ) {}
 
-    /**
-     * @var ServerRequest
-     */
-    protected ?\Psr\Http\Message\ServerRequestInterface $request = null;
-
-    /**
-     * @var EventDispatcherInterface
-     */
-    protected EventDispatcherInterface $eventDispatcher;
-
-    /**
-     * @param ServerRequest $request
-     */
-    public function __construct(?ServerRequest $request = null)
-    {
-        $this->request = $request ?? ($GLOBALS['TYPO3_REQUEST'] ?? null);
-    }
-
-    /**
-     * @param ConfigurationManagerInterface $configurationManagerInterface
-     */
-    public function injectConfigurationManagerInterface(
-        ConfigurationManagerInterface $configurationManagerInterface
-    ): void {
-        $this->configurationManager = $configurationManagerInterface;
-    }
-
-    /**
-     * @param EventDispatcher $eventDispatcher
-     */
-    public function injectDispatcher(EventDispatcherInterface $eventDispatcher): void
-    {
-        $this->eventDispatcher = $eventDispatcher ?? GeneralUtility::makeInstance(EventDispatcher::class);
-    }
-
-    /**
-     * On init set currency and locale.
-     */
     public function initializeObject(): void
     {
         $settings = $this->readSettings();
@@ -134,8 +97,11 @@ class PriceFormatter
      */
     protected function setLocaleFromRequest(): void
     {
-        $request = $GLOBALS['TYPO3_REQUEST'] ?? $this->request;
-        $siteLanguage = $request?->getAttribute('language');
+        // Der Formatter wird aus dem Domain-Model (Product::getFormattedPrice(),
+        // in Templates als {product.formattedPrice}) aufgerufen; dort steht
+        // kein Request zur Verfügung, daher der globale Request.
+        $request = $GLOBALS['TYPO3_REQUEST'] ?? null;
+        $siteLanguage = $request instanceof ServerRequestInterface ? $request->getAttribute('language') : null;
         if ($siteLanguage instanceof SiteLanguage) {
             $this->locale = $siteLanguage->getLocale()->getName();
         }

@@ -118,8 +118,6 @@ services:
     public: true
   Pixelant\PxaProductManager\Formatter\PriceFormatter:
     public: true
-    arguments:
-      $request: null
   Pixelant\PxaProductManager\Configuration\Site\SettingsReader:
     public: true
   Pixelant\PxaProductManager\Attributes\ValueUpdater\ValueUpdaterService:
