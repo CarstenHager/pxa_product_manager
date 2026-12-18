@@ -7,9 +7,8 @@
                         <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.limit</label>
                         <displayCond>FIELD:sDEF.settings.customProductsList.mode:=:category</displayCond>
                         <config>
-                            <type>input</type>
+                            <type>number</type>
                             <size>5</size>
-                            <eval>int</eval>
                         </config>
                     </settings.limit>
                     <settings.customProductsList.mode>
@@ -20,12 +19,12 @@
                             <renderType>selectSingle</renderType>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.custom_products_list.mode.products</numIndex>
-                                    <numIndex index="1">products</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.custom_products_list.mode.products</label>
+                                    <value>products</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.custom_products_list.mode.category</numIndex>
-                                    <numIndex index="1">category</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.custom_products_list.mode.category</label>
+                                    <value>category</value>
                                 </numIndex>
                             </items>
                         </config>

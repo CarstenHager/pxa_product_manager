@@ -95,7 +95,9 @@ defined('TYPO3') || die;
                 'maxitems' => 9999,
                 'behaviour' => [],
                 'appearance' => [
-                    'levelLinksPosition' => 'none',
+                    'showNewRecordLink' => false,
+                    'showAllLocalizationLink' => false,
+                    'showSynchronizationLink' => false,
                     'collapseAll' => true,
                     'useSortable' => true,
                     'enabledControls' => [
@@ -171,13 +173,13 @@ defined('TYPO3') || die;
             'exclude' => 0,
             'label' => $ll . 'sys_category.pxapm_tax_rate',
             'config' => [
-                'type' => 'input',
+                'type' => 'number',
+                'format' => 'decimal',
                 'size' => 5,
                 'range' => [
                     'lower' => 0,
                     'upper' => 100,
                 ],
-                'eval' => 'double2',
                 'default' => 0.00,
             ],
         ],
@@ -187,7 +189,6 @@ defined('TYPO3') || die;
             'label' => $ll . 'sys_category.pxapm_content_page',
             'config' => [
                 'type' => 'group',
-                'internal_type' => 'db',
                 'allowed' => 'pages',
                 'foreign_table' => 'pages',
                 'default' => 0,
@@ -222,8 +223,7 @@ defined('TYPO3') || die;
                 'renderType' => 'checkboxToggle',
                 'items' => [
                     [
-                        0 => '',
-                        1 => '',
+                        'label' => '',
                         'invertStateDisplay' => true,
                     ],
                 ],
@@ -240,8 +240,7 @@ defined('TYPO3') || die;
                 'renderType' => 'checkboxToggle',
                 'items' => [
                     [
-                        0 => '',
-                        1 => '',
+                        'label' => '',
                         'invertStateDisplay' => true,
                     ],
                 ],
@@ -258,8 +257,7 @@ defined('TYPO3') || die;
                 'renderType' => 'checkboxToggle',
                 'items' => [
                     [
-                        0 => '',
-                        1 => '',
+                        'label' => '',
                         'invertStateDisplay' => true,
                     ],
                 ],

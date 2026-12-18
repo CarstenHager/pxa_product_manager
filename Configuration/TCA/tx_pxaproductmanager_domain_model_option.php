@@ -8,8 +8,6 @@ return [
         'label' => 'value',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'cruser_id' => 'cruser_id',
-        'dividers2tabs' => true,
         'sortby' => 'sorting',
         'origUid' => 't3_origuid',
         'languageField' => 'sys_language_uid',
@@ -20,7 +18,6 @@ return [
             'disabled' => 'hidden',
         ],
         'hideTable' => true,
-        'searchFields' => 'value,',
         'iconfile' => 'EXT:pxa_product_manager/Resources/Public/Icons/Svg/elipsis.svg',
     ],
     'types' => [
@@ -34,17 +31,7 @@ return [
             'exclude' => 1,
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.language',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'special' => 'languages',
-                'items' => [
-                    [
-                        'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.allLanguages',
-                        -1,
-                        'flags-multiple',
-                    ],
-                ],
-                'default' => 0,
+                'type' => 'language',
             ],
         ],
         'l10n_parent' => [
@@ -52,7 +39,6 @@ return [
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent',
             'config' => [
                 'type' => 'group',
-                'internal_type' => 'db',
                 'allowed' => 'tx_pxaproductmanager_domain_model_option',
                 'size' => 1,
                 'maxitems' => 1,
@@ -73,8 +59,7 @@ return [
                 'renderType' => 'checkboxToggle',
                 'items' => [
                     [
-                        0 => '',
-                        1 => '',
+                        'label' => '',
                         'invertStateDisplay' => true,
                     ],
                 ],
@@ -93,7 +78,6 @@ return [
         'attribute' => [
             'config' => [
                 'type' => 'group',
-                'internal_type' => 'db',
                 'allowed' => 'tx_pxaproductmanager_domain_model_attribute',
                 'foreign_table' => 'tx_pxaproductmanager_domain_model_attribute',
                 // Should always be hidden.

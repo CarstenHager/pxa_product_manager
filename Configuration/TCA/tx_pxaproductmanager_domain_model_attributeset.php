@@ -11,8 +11,6 @@ return (function () {
             'label' => 'name',
             'tstamp' => 'tstamp',
             'crdate' => 'crdate',
-            'cruser_id' => 'cruser_id',
-            'dividers2tabs' => true,
             'sortby' => 'sorting',
             'origUid' => 't3_origuid',
             'transOrigPointerField' => 'l10n_parent',
@@ -23,7 +21,6 @@ return (function () {
             'enablecolumns' => [
                 'disabled' => 'hidden',
             ],
-            'searchFields' => 'name,attributes,',
             'iconfile' => 'EXT:pxa_product_manager/Resources/Public/Icons/Svg/layers.svg',
         ],
         'types' => [
@@ -47,17 +44,7 @@ return (function () {
                 'exclude' => true,
                 'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.language',
                 'config' => [
-                    'type' => 'select',
-                    'renderType' => 'selectSingle',
-                    'special' => 'languages',
-                    'items' => [
-                        [
-                            'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.allLanguages',
-                            -1,
-                            'flags-multiple',
-                        ],
-                    ],
-                    'default' => 0,
+                    'type' => 'language',
                 ],
             ],
             'l10n_parent' => [
@@ -65,7 +52,6 @@ return (function () {
                 'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent',
                 'config' => [
                     'type' => 'group',
-                    'internal_type' => 'db',
                     'allowed' => 'tx_pxaproductmanager_domain_model_attributeset',
                     'size' => 1,
                     'maxitems' => 1,
@@ -86,8 +72,7 @@ return (function () {
                     'renderType' => 'checkboxToggle',
                     'items' => [
                         [
-                            0 => '',
-                            1 => '',
+                            'label' => '',
                             'invertStateDisplay' => true,
                         ],
                     ],
@@ -98,13 +83,15 @@ return (function () {
                 'config' => [
                     'type' => 'input',
                     'size' => 30,
-                    'eval' => 'trim,required',
+                    'eval' => 'trim',
+                    'required' => true,
                 ],
             ],
             'label' => [
                 'exclude' => false,
                 'label' => $ll . '.label',
                 'config' => [
+                    'searchable' => false,
                     'type' => 'input',
                     'size' => 30,
                     'eval' => 'trim',
@@ -147,7 +134,7 @@ return (function () {
                     'type' => 'select',
                     'renderType' => 'selectSingle',
                     'items' => [
-                        [$ll . '.layout.default', 'Default'],
+                        ['label' => $ll . '.layout.default', 'value' => 'Default'],
                     ],
                     'default' => 'Default',
                     'behaviour' => [

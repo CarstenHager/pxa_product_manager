@@ -13,9 +13,9 @@ defined('TYPO3') || die;
                 'type' => 'select',
                 'renderType' => 'selectSingle',
                 'items' => [
-                    [$ll . 'sys_file_reference.pxapm_type.0', 0],
-                    [$ll . 'sys_file_reference.pxapm_type.1', 1],
-                    [$ll . 'sys_file_reference.pxapm_type.2', 2],
+                    ['label' => $ll . 'sys_file_reference.pxapm_type.0', 'value' => 0],
+                    ['label' => $ll . 'sys_file_reference.pxapm_type.1', 'value' => 1],
+                    ['label' => $ll . 'sys_file_reference.pxapm_type.2', 'value' => 2],
                 ],
             ],
         ],

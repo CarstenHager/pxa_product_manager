@@ -11,8 +11,6 @@ return (function () {
             'label' => 'name',
             'tstamp' => 'tstamp',
             'crdate' => 'crdate',
-            'cruser_id' => 'cruser_id',
-            'dividers2tabs' => true,
             'sortby' => 'sorting',
             'versioningWS' => true,
             'origUid' => 't3_origuid',
@@ -25,7 +23,6 @@ return (function () {
                 'starttime' => 'starttime',
                 'endtime' => 'endtime',
             ],
-            'searchFields' => 'name,sku,teaser,description',
             'iconfile' => 'EXT:pxa_product_manager/Resources/Public/Icons/Svg/product.svg',
         ],
         'types' => [
@@ -48,17 +45,7 @@ return (function () {
                 'exclude' => true,
                 'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.language',
                 'config' => [
-                    'type' => 'select',
-                    'renderType' => 'selectSingle',
-                    'special' => 'languages',
-                    'items' => [
-                        [
-                            'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.allLanguages',
-                            -1,
-                            'flags-multiple',
-                        ],
-                    ],
-                    'default' => 0,
+                    'type' => 'language',
                 ],
             ],
             'l10n_parent' => [
@@ -66,7 +53,6 @@ return (function () {
                 'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent',
                 'config' => [
                     'type' => 'group',
-                    'internal_type' => 'db',
                     'allowed' => 'tx_pxaproductmanager_domain_model_product',
                     'size' => 1,
                     'maxitems' => 1,
@@ -87,8 +73,7 @@ return (function () {
                     'renderType' => 'checkboxToggle',
                     'items' => [
                         [
-                            0 => '',
-                            1 => '',
+                            'label' => '',
                             'invertStateDisplay' => true,
                         ],
                     ],
@@ -98,9 +83,8 @@ return (function () {
                 'exclude' => true,
                 'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.starttime',
                 'config' => [
-                    'type' => 'input',
-                    'renderType' => 'inputDateTime',
-                    'eval' => 'datetime,int',
+                    'searchable' => false,
+                    'type' => 'datetime',
                     'default' => 0,
                     'behaviour' => [
                         'allowLanguageSynchronization' => true,
@@ -111,9 +95,8 @@ return (function () {
                 'exclude' => true,
                 'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.endtime',
                 'config' => [
-                    'type' => 'input',
-                    'renderType' => 'inputDateTime',
-                    'eval' => 'datetime,int',
+                    'searchable' => false,
+                    'type' => 'datetime',
                     'default' => 0,
                     'range' => [
                         'upper' => mktime(0, 0, 0, 1, 1, 2038),
@@ -129,13 +112,15 @@ return (function () {
                 'config' => [
                     'type' => 'input',
                     'size' => 30,
-                    'eval' => 'trim,required',
+                    'eval' => 'trim',
+                    'required' => true,
                 ],
             ],
             'slug' => [
                 'exclude' => false,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.slug',
                 'config' => [
+                    'searchable' => false,
                     'type' => 'slug',
                     'size' => 30,
                     'generatorOptions' => [
@@ -162,22 +147,22 @@ return (function () {
                 'exclude' => false,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.price',
                 'config' => [
-                    'type' => 'input',
+                    'type' => 'number',
+                    'format' => 'decimal',
                     'size' => 5,
-                    'eval' => 'double2',
                 ],
             ],
             'tax_rate' => [
                 'exclude' => false,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.tax_rate',
                 'config' => [
-                    'type' => 'input',
+                    'type' => 'number',
+                    'format' => 'decimal',
                     'size' => 5,
                     'range' => [
                         'lower' => 0,
                         'upper' => 100,
                     ],
-                    'eval' => 'double2',
                 ],
             ],
             'description' => [
@@ -210,10 +195,10 @@ return (function () {
                     ],
                     'appearance' => [
                         'collapseAll' => 0,
-                        'levelLinksPosition' => 'none',
-                        'showSynchronizationLink' => 1,
+                        'showNewRecordLink' => false,
+                        'showSynchronizationLink' => false,
                         'showPossibleLocalizationRecords' => 1,
-                        'showAllLocalizationLink' => 1,
+                        'showAllLocalizationLink' => false,
                         'enabledControls' => [
                             'info' => false,
                             'new' => false,
@@ -231,7 +216,6 @@ return (function () {
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.related_products',
                 'config' => [
                     'type' => 'group',
-                    'internal_type' => 'db',
                     'allowed' => 'tx_pxaproductmanager_domain_model_product',
                     'foreign_table' => 'tx_pxaproductmanager_domain_model_product',
                     'suggestOptions' => [
@@ -364,7 +348,6 @@ return (function () {
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.parent',
                 'config' => [
                     'type' => 'group',
-                    'internal_type' => 'db',
                     'allowed' => 'tx_pxaproductmanager_domain_model_product',
                     'foreign_table' => 'tx_pxaproductmanager_domain_model_product',
                     'size' => 1,
@@ -394,6 +377,7 @@ return (function () {
                 'exclude' => true,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.keywords',
                 'config' => [
+                    'searchable' => false,
                     'type' => 'text',
                     'cols' => 30,
                     'rows' => 5,
@@ -406,6 +390,7 @@ return (function () {
                 'exclude' => true,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.meta_description',
                 'config' => [
+                    'searchable' => false,
                     'type' => 'text',
                     'cols' => 30,
                     'rows' => 5,
@@ -418,6 +403,7 @@ return (function () {
                 'exclude' => true,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.alternative_title',
                 'config' => [
+                    'searchable' => false,
                     'type' => 'input',
                     'size' => 30,
                 ],
@@ -483,6 +469,7 @@ return (function () {
                 'exclude' => false,
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.usp',
                 'config' => [
+                    'searchable' => false,
                     'type' => 'text',
                     'cols' => 40,
                     'rows' => 5,
@@ -497,7 +484,7 @@ return (function () {
                     'type' => 'select',
                     'renderType' => 'selectSingle',
                     'items' => [
-                        ['', 0],
+                        ['label' => '', 'value' => 0],
                     ],
                     'default' => 0,
                     'foreign_table' => 'tx_pxaproductmanager_domain_model_producttype',
@@ -537,7 +524,6 @@ return (function () {
                 'label' => $ll . 'tx_pxaproductmanager_domain_model_product.accessories',
                 'config' => [
                     'type' => 'group',
-                    'internal_type' => 'db',
                     'allowed' => 'tx_pxaproductmanager_domain_model_product',
                     'foreign_table' => 'tx_pxaproductmanager_domain_model_product',
                     'suggestOptions' => [
@@ -563,18 +549,16 @@ return (function () {
             'crdate' => [
                 'label' => 'crdate',
                 'config' => [
-                    'type' => 'input',
-                    'renderType' => 'inputDateTime',
-                    'eval' => 'datetime,int',
+                    'searchable' => false,
+                    'type' => 'datetime',
                     'readOnly' => true,
                 ],
             ],
             'tstamp' => [
                 'label' => 'tstamp',
                 'config' => [
-                    'type' => 'input',
-                    'renderType' => 'inputDateTime',
-                    'eval' => 'datetime,int',
+                    'searchable' => false,
+                    'type' => 'datetime',
                     'readOnly' => true,
                 ],
             ],

@@ -6,9 +6,8 @@
                     <settings.limit>
                         <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.limit</label>
                         <config>
-                            <type>input</type>
+                            <type>number</type>
                             <size>5</size>
-                            <eval>int</eval>
                             <default>20</default>
                         </config>
                     </settings.limit>
@@ -19,12 +18,12 @@
                             <renderType>selectSingle</renderType>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.categories_mode_and</numIndex>
-                                    <numIndex index="1">and</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.categories_mode_and</label>
+                                    <value>and</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.categories_mode_or</numIndex>
-                                    <numIndex index="1">or</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.categories_mode_or</label>
+                                    <value>or</value>
                                 </numIndex>
                             </items>
                         </config>
@@ -74,12 +73,12 @@
                             <renderType>selectSingle</renderType>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.filtering.conjunction_and</numIndex>
-                                    <numIndex index="1">and</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.filtering.conjunction_and</label>
+                                    <value>and</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.filtering.conjunction_or</numIndex>
-                                    <numIndex index="1">or</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.filtering.conjunction_or</label>
+                                    <value>or</value>
                                 </numIndex>
                             </items>
                         </config>

@@ -82,9 +82,6 @@ class FalProvider implements ProviderInterface
                         'fieldname' => 'value',
                         'tablenames' => 'tx_pxaproductmanager_domain_model_attributevalue',
                     ],
-                    'behaviour' => [
-                        'allowLanguageSynchronization' => true,
-                    ],
                     'overrideChildTca' => [
                         /*'columns' => [
                             'pxa_attribute' => [

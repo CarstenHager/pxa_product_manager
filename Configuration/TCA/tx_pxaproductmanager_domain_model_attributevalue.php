@@ -10,15 +10,13 @@ return [
         'label' => 'value',
         'tstamp' => 'tstamp',
         'crdate' => 'crdate',
-        'cruser_id' => 'cruser_id',
-        'dividers2tabs' => true,
         'type' => 'attribute',
+        'versioningWS' => true,
         'origUid' => 't3_origuid',
         'languageField' => 'sys_language_uid',
         'transOrigPointerField' => 'l10n_parent',
         'transOrigDiffSourceField' => 'l10n_diffsource',
         'delete' => 'deleted',
-        'searchFields' => 'value,attribute,',
         'hideTable' => true,
         'rootLevel' => -1,
         'iconfile' => 'EXT:pxa_product_manager/Resources/Public/Icons/Svg/tag.svg',
@@ -36,17 +34,7 @@ return [
             'exclude' => 1,
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.language',
             'config' => [
-                'type' => 'select',
-                'renderType' => 'selectSingle',
-                'special' => 'languages',
-                'items' => [
-                    [
-                        'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.allLanguages',
-                        -1,
-                        'flags-multiple',
-                    ],
-                ],
-                'default' => 0,
+                'type' => 'language',
             ],
         ],
         'l10n_parent' => [
@@ -54,7 +42,6 @@ return [
             'label' => 'LLL:EXT:core/Resources/Private/Language/locallang_general.xlf:LGL.l18n_parent',
             'config' => [
                 'type' => 'group',
-                'internal_type' => 'db',
                 'allowed' => 'tx_pxaproductmanager_domain_model_attributevalue',
                 'size' => 1,
                 'maxitems' => 1,
@@ -90,7 +77,6 @@ return [
             'label' => 'product',
             'config' => [
                 'type' => 'group',
-                'internal_type' => 'db',
                 'allowed' => 'tx_pxaproductmanager_domain_model_product',
                 'size' => 1,
                 'maxitems' => 1,

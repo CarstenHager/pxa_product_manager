@@ -12,24 +12,24 @@
                             <renderType>selectSingle</renderType>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_name</numIndex>
-                                    <numIndex index="1">name</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_name</label>
+                                    <value>name</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_tstamp</numIndex>
-                                    <numIndex index="1">tstamp</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_tstamp</label>
+                                    <value>tstamp</value>
                                 </numIndex>
                                 <numIndex index="2" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_crdate</numIndex>
-                                    <numIndex index="1">crdate</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_crdate</label>
+                                    <value>crdate</value>
                                 </numIndex>
                                 <numIndex index="4" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_sorting</numIndex>
-                                    <numIndex index="1">sorting</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_sorting</label>
+                                    <value>sorting</value>
                                 </numIndex>
                                 <numIndex index="5" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_sku</numIndex>
-                                    <numIndex index="1">sku</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sortby_sku</label>
+                                    <value>sku</value>
                                 </numIndex>
                             </items>
                         </config>
@@ -41,12 +41,12 @@
                             <renderType>selectSingle</renderType>
                             <items type="array">
                                 <numIndex index="0" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sort_direction_asc</numIndex>
-                                    <numIndex index="1">asc</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sort_direction_asc</label>
+                                    <value>asc</value>
                                 </numIndex>
                                 <numIndex index="1" type="array">
-                                    <numIndex index="0">LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sort_direction_desc</numIndex>
-                                    <numIndex index="1">desc</numIndex>
+                                    <label>LLL:EXT:pxa_product_manager/Resources/Private/Language/locallang_be.xlf:flexform.sort_direction_desc</label>
+                                    <value>desc</value>
                                 </numIndex>
                             </items>
                         </config>
