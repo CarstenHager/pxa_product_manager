@@ -118,8 +118,10 @@ class NewAttributeRelationRecordsDataProvider implements FormDataProviderInterfa
 
         /** @var InlineStackProcessor $inlineStackProcessor */
         $inlineStackProcessor = GeneralUtility::makeInstance(InlineStackProcessor::class);
-        $inlineStackProcessor->initializeByGivenStructure((array)($result['inlineStructure'] ?? []));
-        $inlineTopMostParent = (array)$inlineStackProcessor->getStructureLevel(0);
+        $inlineTopMostParent = (array)$inlineStackProcessor->getStructureLevelFromStructure(
+            (array)($result['inlineStructure'] ?? []), 
+            0
+        );
 
         /** @var TcaDatabaseRecord $formDataGroup */
         $formDataGroup = GeneralUtility::makeInstance(TcaDatabaseRecord::class);
