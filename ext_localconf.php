@@ -15,8 +15,9 @@ defined('TYPO3') || die;
     // Register DataHandler hook to validate attribute type.
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['pxa_product_manager_attributeTypeValidation'] = \Pixelant\PxaProductManager\Hook\ProcessDatamap\AttributeTypeValidationProcessDatamap::class;
 
-    // Register DataHandler hook to clear system cache on attribute save.
+    // Register DataHandler hooks to clear the TCA cache when attributes or options change.
     $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']['pxa_product_manager_attributeSave'] = \Pixelant\PxaProductManager\Hook\ProcessDatamap\AttributeSaveProcessDatamap::class;
+    $GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processCmdmapClass']['pxa_product_manager_attributeSave'] = \Pixelant\PxaProductManager\Hook\ProcessDatamap\AttributeSaveProcessDatamap::class;
 
     // Configure plugins
     \TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin(

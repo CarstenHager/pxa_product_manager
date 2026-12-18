@@ -348,6 +348,10 @@ class AttributeUtility
     public static function findAttributeOptions(int $attributeId, string $selectFields = '*'): ?array
     {
         $queryBuilder = self::getQueryBuilderForTable(OptionRepository::TABLE_NAME);
+        // Explizite Bedingungen statt der TCA-basierten Restriktionen: Diese
+        // Methode wird auch beim Aufbau des TCA aufgerufen, wenn
+        // $GLOBALS['TCA'] noch nicht zur Verfügung steht.
+        $queryBuilder->getRestrictions()->removeAll();
 
         $row = $queryBuilder
             ->select(...GeneralUtility::trimExplode(',', $selectFields, true))
@@ -356,8 +360,11 @@ class AttributeUtility
                 $queryBuilder->expr()->eq(
                     'attribute',
                     $queryBuilder->createNamedParameter($attributeId, \Doctrine\DBAL\ParameterType::INTEGER)
-                )
+                ),
+                $queryBuilder->expr()->eq('deleted', 0),
+                $queryBuilder->expr()->eq('hidden', 0)
             )
+            ->orderBy('sorting')
             ->executeQuery()
             ->fetchAllAssociative();
 

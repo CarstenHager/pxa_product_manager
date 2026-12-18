@@ -157,11 +157,6 @@ services:
     - name: event.listener
       identifier: pxa-product-manager-related-categories
       event: TYPO3\CMS\Backend\Controller\Event\ModifyPageLayoutContentEvent
-  Pixelant\PxaProductManager\EventListener\AttributeTcaListener:
-    tags:
-    - name: event.listener
-      identifier: pxa-product-manager-runtime-attributes
-      event: TYPO3\CMS\Core\Core\Event\BootCompletedEvent
   Pixelant\PxaProductManager\LinkHandler\LinkHandlingFormData:
     tags:
     - name: event.listener

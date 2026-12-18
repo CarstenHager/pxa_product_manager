@@ -4,51 +4,94 @@ declare(strict_types=1);
 
 namespace Pixelant\PxaProductManager\EventListener;
 
-use Doctrine\DBAL\Exception\TableNotFoundException;
+use Doctrine\DBAL\Exception as DbalException;
 use Pixelant\PxaProductManager\Attributes\ConfigurationProvider\ConfigurationProviderFactory;
-use Pixelant\PxaProductManager\Utility\AttributeUtility;
-use TYPO3\CMS\Core\Core\Event\BootCompletedEvent;
+use Pixelant\PxaProductManager\Domain\Repository\AttributeRepository;
+use Pixelant\PxaProductManager\Domain\Repository\AttributeValueRepository;
+use TYPO3\CMS\Core\Attribute\AsEventListener;
+use TYPO3\CMS\Core\Configuration\Event\BeforeTcaOverridesEvent;
+use TYPO3\CMS\Core\Database\ConnectionPool;
 
-/** Ergänzt dynamische Attribute erst nach dem Bootstrap, wenn Datenbankzugriffe erlaubt sind. */
-final class AttributeTcaListener
+/**
+ * Legt für jedes Attribut einen eigenen TCA-Typ der Attributwert-Tabelle an.
+ *
+ * Läuft beim Aufbau des TCA (nicht pro Request). Dadurch landen die Typen im
+ * TCA-Cache und im TCA-Schema, das der DataHandler in TYPO3 v14 zum Speichern
+ * verwendet. Weil das Ereignis vor Migration und Preparation des Cores
+ * ausgelöst wird, werden auch die Dateifelder (type=file) korrekt aufbereitet.
+ *
+ * Ändern sich Attribute oder Optionen, leert
+ * {@see \Pixelant\PxaProductManager\Hook\ProcessDatamap\AttributeSaveProcessDatamap}
+ * den TCA-Cache, damit die Typen beim nächsten Request neu erzeugt werden.
+ */
+#[AsEventListener(identifier: 'pxa-product-manager/attribute-tca-types')]
+final readonly class AttributeTcaListener
 {
-    public function __invoke(BootCompletedEvent $event): void
+    public function __construct(private ConnectionPool $connectionPool) {}
+
+    public function __invoke(BeforeTcaOverridesEvent $event): void
     {
-        try {
-            $attributes = AttributeUtility::findAllAttributes();
-        } catch (TableNotFoundException $exception) {
-            // Erstinstallation: Die Tabellen werden erst durch die Datenbankanalyse angelegt.
+        $tca = $event->getTca();
+        $table = AttributeValueRepository::TABLE_NAME;
+        if (!isset($tca[$table])) {
             return;
         }
-        $table = 'tx_pxaproductmanager_domain_model_attributevalue';
-        $GLOBALS['TCA'][$table] ??= [];
-        $GLOBALS['TCA'][$table]['types'] = ['0' => ['showitem' => 'value']];
+
+        try {
+            $attributes = $this->findAttributes();
+        } catch (DbalException) {
+            // Keine Datenbank bzw. Tabelle noch nicht angelegt (Installation,
+            // Install-Tool, Cache-Warmup ohne DB): nur den Basistyp verwenden.
+            return;
+        }
+
+        $tca[$table]['types'] = ['0' => ['showitem' => 'value']];
         foreach ($attributes as $attribute) {
-            if (!is_array($attribute) || (int)($attribute['uid'] ?? 0) <= 0) {
-                continue;
-            }
-            try {
-                $valueConfiguration = ConfigurationProviderFactory::create((int)$attribute['uid'], $attribute)->get();
-            } catch (\UnexpectedValueException) {
-                // Keep the base type available if an old installation contains
-                // an attribute type no longer known by this extension version.
-                $valueConfiguration = [
-                    'exclude' => false,
-                    'label' => (string)($attribute['name'] ?? 'Value'),
-                    'config' => ['type' => 'input'],
-                ];
-            }
-            // FormEngine expects every dynamically overridden column to provide
-            // a label. Keep the fallback here as a last line of defence for
-            // custom providers supplied by integrators.
-            $valueConfiguration['label'] ??= (string)($attribute['name'] ?? 'Value');
-            $valueConfiguration['config'] ??= ['type' => 'input'];
-            $GLOBALS['TCA'][$table]['types'][(string)$attribute['uid']] = [
+            $tca[$table]['types'][(string)$attribute['uid']] = [
                 'showitem' => 'value',
                 'columnsOverrides' => [
-                    'value' => $valueConfiguration,
+                    'value' => $this->buildValueConfiguration($attribute),
                 ],
             ];
         }
+
+        $event->setTca($tca);
+    }
+
+    /**
+     * Während des TCA-Aufbaus ist $GLOBALS['TCA'] noch nicht gesetzt. Die
+     * Restriktionen des QueryBuilders (die das TCA lesen) greifen hier also
+     * nicht; gelöschte Datensätze werden deshalb explizit ausgeschlossen.
+     *
+     * @return list<array<string, mixed>>
+     */
+    private function findAttributes(): array
+    {
+        $queryBuilder = $this->connectionPool->getQueryBuilderForTable(AttributeRepository::TABLE_NAME);
+        $queryBuilder->getRestrictions()->removeAll();
+
+        return $queryBuilder
+            ->select('*')
+            ->from(AttributeRepository::TABLE_NAME)
+            ->where($queryBuilder->expr()->eq('deleted', 0))
+            ->executeQuery()
+            ->fetchAllAssociative();
+    }
+
+    private function buildValueConfiguration(array $attribute): array
+    {
+        try {
+            $configuration = ConfigurationProviderFactory::create((int)$attribute['uid'], $attribute)->get();
+        } catch (\UnexpectedValueException) {
+            // Attributtyp aus einer älteren Version, den diese Version nicht
+            // mehr kennt: als einfaches Textfeld bearbeitbar lassen.
+            $configuration = ['config' => ['type' => 'input']];
+        }
+
+        // Die FormEngine erwartet für jede überschriebene Spalte ein Label.
+        $configuration['label'] ??= (string)($attribute['name'] ?? 'Value');
+        $configuration['config'] ??= ['type' => 'input'];
+
+        return $configuration;
     }
 }

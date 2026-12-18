@@ -15,8 +15,7 @@ class LabelProvider extends AbstractProvider
     protected function overrideWithSpecificTca(array $tca): array
     {
         if ($this->isRequired()) {
-            $tca['config']['eval']
-                = !empty($tca['config']['eval']) ? $tca['config']['eval'] . ',required' : 'required';
+            $tca['config']['required'] = true;
         }
 
         return $tca;
